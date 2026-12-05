@@ -47,7 +47,7 @@ func WithMessagef(err error, format string, args ...any) error {
 // find the original error.
 // If the error is nil, nil will be returned without further investigation.
 func Cause(err error) error {
-	return errors.Cause(err) //nolint: wrapcheck
+	return errors.Cause(err) //nolint:wrapcheck // Cause returns the underlying error as is, by contract.
 }
 
 // Into finds the first error in err's chain that matches target type T, and if so, returns it.

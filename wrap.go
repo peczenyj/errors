@@ -69,7 +69,7 @@ func Cause(err error) error {
 	var causerErr causer
 
 	if errors.As(err, &causerErr) {
-		return causerErr.Cause() //nolint: wrapcheck
+		return causerErr.Cause() //nolint:wrapcheck // Cause returns the underlying error as is, by contract.
 	}
 
 	cause, next := err, Unwrap(err)

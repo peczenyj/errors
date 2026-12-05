@@ -5,9 +5,9 @@ package errors_test
 import (
 	"testing"
 
-	"github.com/peczenyj/errors"
-
 	"github.com/stretchr/testify/require"
+
+	"github.com/peczenyj/errors"
 )
 
 func TestJoinFunction(t *testing.T) {

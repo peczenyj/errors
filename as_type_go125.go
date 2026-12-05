@@ -12,7 +12,7 @@ func AsType[E error](err error) (E, bool) {
 		return zero, false
 	}
 
-	if e, ok := err.(E); ok { //nolint: errorlint
+	if e, ok := err.(E); ok { //nolint:errorlint // fast path before As, which walks the whole tree.
 		return e, true
 	}
 
