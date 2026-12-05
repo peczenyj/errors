@@ -50,6 +50,14 @@ jobs:
           - "1.25.x"
           - "1.26.x"
           - "stable"
+        # Extra: only this repository has it. join_go190.go backports
+        # errors.Join with an Unwrap() []error method, which go vet's
+        # stdmethods check rejects before Go 1.20.
+        include:
+          - go-version: "1.18.x"
+            vet-flags: "-methods=false"
+          - go-version: "1.19.x"
+            vet-flags: "-methods=false"
     name: test (go ${{ matrix.go-version }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -57,7 +65,7 @@ jobs:
         with:
           go-version: ${{ matrix.go-version }}
       - name: Vet
-        run: go vet ./...
+        run: go vet ${{ matrix.vet-flags }} ./...
       - name: Test (race + coverage)
         run: make cover COVERPROFILE=coverage.txt
       - name: Upload results to Codecov
