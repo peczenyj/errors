@@ -1,3 +1,20 @@
+## What's Changed in v0.4.0
+* Feat/add as type function
+* Bump github.com/stretchr/testify in the production-dependencies group
+* Bump actions/setup-go from 6 to 7
+* Bump actions/checkout from 6 to 7
+* Bump github.com/stretchr/testify in the production-dependencies group
+* Bump codecov/codecov-action from 6 to 7
+* Bump actions/dependency-review-action from 4 to 5
+* Bump codecov/codecov-action from 5 to 6
+* Bump golangci/golangci-lint-action from 8 to 9
+* Bump actions/checkout from 4 to 6
+* port errors.Join to go 1.19 and 1.18
+* Switch to golangci lint v2
+* add changelog
+
+**Full Changelog**: https://github.com/peczenyj/errors/compare/v0.3.2...v0.4.0
+
 ## What's Changed in v0.3.2
 * Update .golangci.yml
 * Update .golangci.yml
