@@ -41,7 +41,15 @@ It means, if your code is already using method such as `Wrap` or `Wrapf`, they a
 
 Same for `WithMessage` and `WithMessagef` (however, here it is just an alias to `Wrap` and `Wrapf`).
 
-The useful function `Into` from `go-faster/errors` is also available.
+The type-safe function `AsType`, added to the standard library in Go 1.26, is available on all supported Go versions (Go 1.18+).
+
+The function `Into` from `go-faster/errors` is still available, but it is deprecated in favor of `AsType`.
+
+```go
+if terr, ok := errors.AsType[*MyError](err); ok {
+        // terr is a *MyError
+}
+```
 
 ## Features
 
@@ -49,7 +57,7 @@ The useful function `Into` from `go-faster/errors` is also available.
 |-------------------------------------------------|----------|--------------|--------------------|-------------------|
 | error constructors (`New`, `Errorf`)            | ✔        | ✔            | ✔                  | ✔                 |
 | error causes (`Cause` / `Unwrap`)               |          | ✔            | ✔                  | ✔                 |
-| type safety (`Into`)                            |          |              | ✔                  | ✔                 |
+| type safety (`AsType`)                          | Go 1.26+ |              | as `Into`          | ✔                 |
 | `errors.As()`, `errors.Is()`                    | ✔        | ✔            | ✔                  | ✔                 |
 | support stack traces                            |          | ✔            | ✔                  | no, by desing     |
 
@@ -81,7 +89,7 @@ return data, errors.Wrap(err, "read failed") // will return nil if err is nil
 
 ### werrors
 
-You can keep using standard `errors` and import the `github.com/peczenyj/errors/werrors` to have access to some extra functions such as `Wrap`, `Wrapf`, `WithMessage`, `WithMessagef`, `Cause` and `Into`.
+You can keep using standard `errors` and import the `github.com/peczenyj/errors/werrors` to have access to some extra functions such as `Wrap`, `Wrapf`, `WithMessage`, `WithMessagef`, `Cause` and `AsType`.
 
 It is a more minimalistic approach.
 

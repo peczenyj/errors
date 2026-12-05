@@ -63,6 +63,18 @@ type TimeoutError interface {
 	error
 }
 
+func ExampleAsType() {
+	err := errors.New("ops")
+	err = &timeoutError{err}
+	err = errors.Wrap(err, "unexpected")
+
+	if terr, ok := errors.AsType[TimeoutError](err); ok {
+		fmt.Println(terr)
+	}
+
+	// Output: timeout: ops
+}
+
 func ExampleInto() {
 	err := errors.New("ops")
 	err = &timeoutError{err}

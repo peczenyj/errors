@@ -119,51 +119,62 @@ func TestCauseFunction_causer(t *testing.T) {
 	require.Equal(t, e1, werrors.Cause(e2))
 }
 
-func TestIntoFunction(t *testing.T) {
+func TestAsTypeFunction(t *testing.T) {
 	t.Parallel()
 
-	t.Run("nil error should return nil, false", func(t *testing.T) {
-		t.Parallel()
+	for label, asType := range map[string]func(error) (TimeoutError, bool){
+		"werrors.AsType":     werrors.AsType[TimeoutError],
+		"werrors.Into alias": werrors.Into[TimeoutError],
+	} {
+		asType := asType
 
-		var err error
+		t.Run(label, func(t *testing.T) {
+			t.Parallel()
 
-		terr, ok := werrors.Into[TimeoutError](err)
-		require.False(t, ok)
-		require.NoError(t, terr)
-	})
+			t.Run("nil error should return nil, false", func(t *testing.T) {
+				t.Parallel()
 
-	t.Run("normal error should return nil, false", func(t *testing.T) {
-		t.Parallel()
+				var err error
 
-		err := errors.New("ops")
+				terr, ok := asType(err)
+				require.False(t, ok)
+				require.NoError(t, terr)
+			})
 
-		terr, ok := werrors.Into[TimeoutError](err)
-		require.False(t, ok)
-		require.NoError(t, terr)
-	})
+			t.Run("normal error should return nil, false", func(t *testing.T) {
+				t.Parallel()
 
-	t.Run("timeout error should return itself", func(t *testing.T) {
-		t.Parallel()
+				err := errors.New("ops")
 
-		err := errors.New("ops")
-		err = &timeoutError{err}
+				terr, ok := asType(err)
+				require.False(t, ok)
+				require.NoError(t, terr)
+			})
 
-		terr, ok := werrors.Into[TimeoutError](err)
-		require.True(t, ok)
-		require.EqualError(t, terr, "timeout: ops")
-		assert.True(t, terr.Timeout())
-	})
+			t.Run("timeout error should return itself", func(t *testing.T) {
+				t.Parallel()
 
-	t.Run("wrapped timeout error should return itself", func(t *testing.T) {
-		t.Parallel()
+				err := errors.New("ops")
+				err = &timeoutError{err}
 
-		err := errors.New("ops")
-		err = &timeoutError{err}
-		err = werrors.Wrap(err, "unexpected")
+				terr, ok := asType(err)
+				require.True(t, ok)
+				require.EqualError(t, terr, "timeout: ops")
+				assert.True(t, terr.Timeout())
+			})
 
-		terr, ok := werrors.Into[TimeoutError](err)
-		require.True(t, ok)
-		require.EqualError(t, terr, "timeout: ops")
-		assert.True(t, terr.Timeout())
-	})
+			t.Run("wrapped timeout error should return itself", func(t *testing.T) {
+				t.Parallel()
+
+				err := errors.New("ops")
+				err = &timeoutError{err}
+				err = werrors.Wrap(err, "unexpected")
+
+				terr, ok := asType(err)
+				require.True(t, ok)
+				require.EqualError(t, terr, "timeout: ops")
+				assert.True(t, terr.Timeout())
+			})
+		})
+	}
 }
