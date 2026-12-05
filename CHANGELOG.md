@@ -1,3 +1,9 @@
+## What's Changed in v0.4.1
+* deprecate Into in favor of AsType
+* run Go and Lint workflows on pushes to devel
+
+**Full Changelog**: https://github.com/peczenyj/errors/compare/v0.4.0...v0.4.1
+
 ## What's Changed in v0.4.0
 * Feat/add as type function
 * Bump github.com/stretchr/testify in the production-dependencies group
