@@ -43,7 +43,6 @@ linters:
     - importas
     - inamedparam
     - interfacebloat
-    - ireturn
     - lll
     - loggercheck
     - maintidx
