@@ -8,6 +8,9 @@ import "errors"
 //
 // this function was ported from
 // https://github.com/go-faster/errors
+//
+// Deprecated: use [AsType] instead, it has the same signature and
+// follows the function added to the standard library in Go 1.26.
 func Into[T error](err error) (val T, ok bool) {
 	ok = errors.As(err, &val)
 

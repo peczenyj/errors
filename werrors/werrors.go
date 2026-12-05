@@ -1,5 +1,5 @@
 // werrors is a minimalistic package that providers only
-// Wrap, Wrapf, WithMessage, WithMessagef, Cause and Into functions.
+// Wrap, Wrapf, WithMessage, WithMessagef, Cause and AsType functions.
 //
 // This allow use the standard "errors" package for New / Errorf, Is, As, etc.
 package werrors
@@ -53,6 +53,19 @@ func Cause(err error) error {
 // Into finds the first error in err's chain that matches target type T, and if so, returns it.
 //
 // Into is type-safe alternative to As.
-func Into[T error](err error) (val T, ok bool) { //nolint: ireturn
+//
+// Deprecated: use [AsType] instead, it has the same signature and
+// follows the function added to the standard library in Go 1.26.
+func Into[T error](err error) (val T, ok bool) {
 	return errors.Into[T](err)
+}
+
+// AsType finds the first error in err's tree that matches the type E,
+// and if one is found, returns that error value and true.
+// Otherwise, it returns the zero value of E and false.
+//
+// AsType is type-safe alternative to As. It is available on all supported
+// Go versions; from Go 1.26 it delegates to the standard library.
+func AsType[E error](err error) (E, bool) {
+	return errors.AsType[E](err)
 }
